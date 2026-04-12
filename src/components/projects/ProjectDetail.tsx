@@ -12,7 +12,7 @@ const ProjectDetail: React.FC = () => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center text-white bg-black">
         <h2 className="text-3xl font-bold mb-4">Project Not Found</h2>
-        <Link to="/projects" className="px-4 py-2 border border-blue-500 text-blue-400 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium">Back to Projects</Link>
+        <a href="/#projects" className="px-4 py-2 border border-blue-500 text-blue-400 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium">Back to Projects</a>
       </div>
     );
   }
@@ -77,9 +77,9 @@ const ProjectDetail: React.FC = () => {
                   <FaExternalLinkAlt /> Live Demo
                 </a>
               )}
-              <Link to="/projects" className="px-5 py-2 rounded-lg border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-200 font-medium flex items-center gap-2">
+              <a href="/#projects" className="px-5 py-2 rounded-lg border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-200 font-medium flex items-center gap-2">
                 <FaArrowLeft /> Back to Projects
-              </Link>
+              </a>
             </div>
           </div>
         </div>

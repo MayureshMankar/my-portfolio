@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import emailjs from 'emailjs-com';
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaLinkedin, FaGithub, FaPhone, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 
@@ -25,15 +24,23 @@ const Contact = () => {
     setIsSubmitting(true);
     setSubmitStatus('');
 
-    // Real EmailJS implementation
-    emailjs.sendForm(
-      'service_your_service_id', 
-      'template_your_template_id', 
-      e.target, 
-      'your_user_id'
-    )
-    .then((result) => {
-      console.log('Email sent successfully:', result.text);
+    // Using FormSubmit for zero-config email delivery
+    fetch("https://formsubmit.co/ajax/mankar2045@gmail.com", {
+      method: "POST",
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log('Email sent successfully:', data);
       setIsSubmitting(false);
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
@@ -42,8 +49,9 @@ const Contact = () => {
       setTimeout(() => {
         setSubmitStatus('');
       }, 4000);
-    }, (error) => {
-      console.error('Email sending failed:', error.text);
+    })
+    .catch((error) => {
+      console.error('Email sending failed:', error);
       setIsSubmitting(false);
       setSubmitStatus('error');
       
@@ -92,8 +100,8 @@ const Contact = () => {
                   <FaEnvelope className="text-white text-xl" />
                   <div>
                     <p className="text-white font-medium">Email</p>
-                    <a href="mailto:mayureshmankar@example.com" className="text-white/80 hover:text-white transition">
-                      mayureshmankar@example.com
+                    <a href="mailto:mankar2045@gmail.com" className="text-white/80 hover:text-white transition">
+                      mankar2045@gmail.com
                     </a>
                   </div>
                 </div>
@@ -101,8 +109,8 @@ const Contact = () => {
                   <FaPhone className="text-white text-xl" />
                   <div>
                     <p className="text-white font-medium">Phone</p>
-                    <a href="tel:+919876543210" className="text-white/80 hover:text-white transition">
-                      +91 98765 43210
+                    <a href="tel:+917506501998" className="text-white/80 hover:text-white transition">
+                      +91 75065 01998
                     </a>
                   </div>
                 </div>
@@ -166,7 +174,7 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
-                    name="from_name"
+                    name="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -181,7 +189,7 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
-                    name="reply_to"
+                    name="email"
                     value={formData.email}
                     onChange={handleChange}
                     required

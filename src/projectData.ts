@@ -203,6 +203,34 @@ const projectData = [
   },
   
   
+  {
+    id: 'softberry-ecommerce',
+    title: 'Softberry Cosmetics E-Commerce (Live)',
+    image: '/assets/box.png',
+    themeColor: 'gold',
+    shortDescription: 'A premium MERN stack e-commerce platform for Softberry cosmetics, featuring a responsive UI, real-time WebSocket notifications, admin dashboard, and Razorpay integration.',
+    fullDescription: 'Softberry E-Commerce is a full-stack platform dedicated to premium cosmetics, skincare, and beauty products. It offers a comprehensive shopping experience with product filtering, cart management, and secure checkout via Razorpay. It includes an administrative dashboard with real-time WebSocket notifications for order tracking, inventory management, and promotional code functionality.',
+    role: 'Full Stack Developer',
+    timeline: '2024',
+    client: 'Softberry',
+    problem: 'Needed a dedicated online storefront for premium cosmetics that could handle intricate product details, while providing robust admin capabilities.',
+    solution: 'Developed a high-performance MERN stack application utilizing Vite, React, and Tailwind CSS. Integrated real-time notifications with WebSockets and seamless payment processing through Razorpay.',
+    challenges: 'Handling complex product catalogs, implementing secure payment gateways, and ensuring real-time state synchronization for the admin dashboard.',
+    results: 'A fully functional, responsive online store that provides an elegant shopping experience for users, while giving administrators complete control over inventory, orders, and sales data.',
+    team: 'Solo project',
+    features: [
+      'Comprehensive cosmetics product catalog with detailed specifications',
+      'Shopping cart and secure checkout with Razorpay',
+      'Real-time admin dashboard with WebSocket notifications',
+      'Order tracking and status management',
+      'Promotional code functionality (discount system)',
+      'Responsive design across all devices'
+    ],
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Vite', 'Razorpay', 'WebSockets'],
+    gallery: ['/assets/softberry1.png', '/assets/softberry2.png', '/assets/softberry3.png', '/assets/softberry4.png'],
+    github: 'https://github.com/MayureshMankar/Softberry',
+    demo: 'https://softberryskincare.com/',
+  },
 ];
 
 export default projectData;
