@@ -1,11 +1,10 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowDown } from 'react-icons/fi';
+import { FiArrowDown, FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { initAnalytics, trackPageView } from './utils/analytics';
 import { injectStructuredData } from './utils/seo';
 import TimelineNavbar from './components/TimelineNavbar';
-import HeroInteractive from './components/HeroInteractive';
 import Projects from './components/Projects';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -13,109 +12,130 @@ import Contact from './components/Contact';
 
 const ProjectDetail = lazy(() => import('./components/projects/ProjectDetail'));
 
+const HERO_METRICS = [
+  { value: '5', label: 'Live apps in production' },
+  { value: '~2.0s', label: 'Avg AI router latency' },
+  { value: '15', label: 'Failover models online' },
+  { value: '2026', label: 'B.Sc. CS · Mumbai Univ.' },
+];
+
 const HomePage: React.FC = () => (
   <>
-    {/* Atmospheric Hero — Matches Reference Mockup */}
+    {/* Centered Spotlight + Bento Horizon Hero */}
     <section
       id="hero"
-      className="relative pt-24 sm:pt-28 pb-10 px-6 sm:px-10 overflow-hidden"
+      className="relative min-h-[92vh] flex flex-col justify-between pt-32 pb-10 px-6 sm:px-10 overflow-hidden"
     >
-      {/* Subtle ice-blue atmospheric halo behind the right glass cube */}
+      {/* Overhead spotlight glow + subtle fading grid */}
       <div className="hero-ambient absolute inset-0 pointer-events-none" />
+      <div className="hero-floor-grid absolute inset-0 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[58vh]">
-          {/* Left Typography */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.1] text-xs font-medium text-zinc-300 mb-6">
-              Mayuresh Mankar
-            </div>
+      {/* Center Horizon Arc */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[-420px] w-[1400px] h-[520px] rounded-[100%] border-t border-sky-200/20 shadow-[0_-24px_80px_rgba(56,189,248,0.12)]"
+      />
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.035em] leading-[1.04] text-white mb-6">
-              Shipping Reliable
-              <br />
-              Software &amp; AI.
-            </h1>
-
-            <p className="text-[15px] sm:text-base leading-relaxed text-zinc-400 max-w-lg mb-8">
-              Computer Science student at University of Mumbai. Engineering full-stack systems,
-              resilient AI architecture, and products that feel effortless.
-            </p>
-
-            {/* Pill CTAs */}
-            <div className="flex flex-wrap items-center gap-3 mb-7">
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center rounded-full bg-white text-zinc-950 font-medium text-sm px-6 py-2.5 hover:bg-sky-50 transition-all shadow-[0_0_30px_rgba(255,255,255,0.22)]"
-              >
-                Explore Work
-              </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-white/[0.14] font-medium text-sm px-6 py-2.5 transition-all"
-              >
-                Resume
-              </a>
-            </div>
-
-            {/* Inline dot-separated links */}
-            <div className="flex items-center gap-3 text-[13px] text-zinc-400">
-              <a
-                href="https://github.com/MayureshMankar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                GitHub
-              </a>
-              <span className="text-zinc-700">·</span>
-              <a
-                href="https://linkedin.com/in/mankarmayuresh"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                LinkedIn
-              </a>
-              <span className="text-zinc-700">·</span>
-              <a
-                href="mailto:mankar2045@gmail.com"
-                className="hover:text-white transition-colors"
-              >
-                Email
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Right Interactive Glass Console */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex items-center justify-center lg:justify-end"
-          >
-            <HeroInteractive />
-          </motion.div>
+      {/* Centered Monumental Copy */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-4xl mx-auto text-center my-auto py-8"
+      >
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-md text-xs font-mono text-zinc-300 mb-8">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Available for Software Engineering roles · Mumbai</span>
         </div>
 
-        {/* Bottom Scroll Cue */}
-        <div className="mt-6 flex items-center">
+        <h1 className="font-display text-5xl sm:text-7xl lg:text-[82px] font-bold tracking-[-0.04em] leading-[1.02] mb-7 bg-gradient-to-b from-white via-zinc-100 to-sky-200/75 bg-clip-text text-transparent">
+          Engineering Systems
+          <br />
+          That Feel Effortless.
+        </h1>
+
+        <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl mx-auto mb-10">
+          I&apos;m Mayuresh Mankar — a full-stack developer building resilient AI tooling, SaaS
+          platforms, and fast web products with FastAPI, Next.js, and Postgres.
+        </p>
+
+        {/* Pill CTA Row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-950 font-medium text-sm px-6 py-3 hover:bg-sky-50 transition-all shadow-[0_0_32px_rgba(255,255,255,0.22)]"
           >
-            <FiArrowDown className="w-3.5 h-3.5" />
-            <span>Scroll to discover projects</span>
+            Explore Work
+            <FiArrowDown className="w-4 h-4" />
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.14] font-medium text-sm px-6 py-3 backdrop-blur-md transition-all"
+          >
+            View Resume
+            <FiArrowUpRight className="w-4 h-4" />
           </a>
         </div>
-      </div>
+
+        {/* Quiet Icon Links */}
+        <div className="flex items-center justify-center gap-5 text-zinc-500">
+          <a
+            href="https://github.com/MayureshMankar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="hover:text-white transition-colors"
+          >
+            <FiGithub className="w-4 h-4" />
+          </a>
+          <span className="text-zinc-800">·</span>
+          <a
+            href="https://linkedin.com/in/mankarmayuresh"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-white transition-colors"
+          >
+            <FiLinkedin className="w-4 h-4" />
+          </a>
+          <span className="text-zinc-800">·</span>
+          <a
+            href="mailto:mankar2045@gmail.com"
+            aria-label="Email"
+            className="hover:text-white transition-colors"
+          >
+            <FiMail className="w-4 h-4" />
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Bottom Grounded Glass Metric Strip (real verified numbers) */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-5xl mx-auto w-full mt-12 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-xl overflow-hidden"
+      >
+        {HERO_METRICS.map((item, idx) => (
+          <div
+            key={item.label}
+            className={`px-6 py-5 text-center ${
+              idx < 3 ? 'lg:border-r lg:border-white/[0.07]' : ''
+            } ${idx % 2 === 0 ? 'border-r border-white/[0.07]' : ''} ${
+              idx < 2 ? 'border-b lg:border-b-0 border-white/[0.07]' : ''
+            }`}
+          >
+            <p className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-1">
+              {item.value}
+            </p>
+            <p className="font-mono text-[10.5px] uppercase tracking-wider text-zinc-500">
+              {item.label}
+            </p>
+          </div>
+        ))}
+      </motion.div>
     </section>
 
     <Projects />
