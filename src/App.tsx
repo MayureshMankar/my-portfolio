@@ -43,11 +43,6 @@ const HomePage: React.FC = () => (
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 max-w-4xl mx-auto text-center my-auto py-8"
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-md text-xs font-mono text-zinc-300 mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Founder @ NEXTEREX · Junior Data Analyst @ BNF</span>
-        </div>
-
         <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] font-bold tracking-[-0.04em] leading-[1.02] mb-4 bg-gradient-to-b from-white via-zinc-100 to-sky-200/80 bg-clip-text text-transparent">
           Mayuresh Mankar
         </h1>
