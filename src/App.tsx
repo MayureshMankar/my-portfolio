@@ -3,10 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { initAnalytics, trackPageView } from './utils/analytics';
 import { ThemeProvider } from './contexts/ThemeContext';
-import MorphingBlob from './components/MorphingBlob';
 import { Particles } from './components/magicui/particles';
 import PortfolioNeuralNetwork from './components/PortfolioNeuralNetwork';
-import Navbar from './components/Navbar';
 import TimelineNavbar from './components/TimelineNavbar';
 
 import projectData from './projectData';
