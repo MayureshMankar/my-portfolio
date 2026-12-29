@@ -9,11 +9,7 @@ const EXPERIENCE = [
     meta: 'Apprenticeship · Mumbai · On-site',
     current: true,
     highlights: [
-      'Automated recurring financial MIS & operational reporting pipelines (Python, Pandas, SQL, Excel) covering disbursement metrics, TAT, approval rates, and portfolio bucketing.',
-      'Engineered a serverless internal Status Tracker on AWS (S3, Lambda, API Gateway, Cognito, IAM) provisioned with Terraform (IaC) using an append-only audit ledger.',
-      'Processed multi-GB (~3 GB/file) raw text files via AWS S3, Athena external tables, and Apache Parquet conversion, alongside Amazon DynamoDB extraction.',
-      'Built containerized Python ingestion workflows (Docker + headless Selenium) with query optimization (35+ column joins to lean 9-column extracts), deduplication, and delta-sync.',
-      'Implemented BOM/Latin-1 encoding fallbacks and NaN serialization safeguards for reliable downstream reporting.',
+      'Automating financial reporting pipelines (Python, Pandas, SQL), multi-GB AWS S3/Athena/Parquet workflows, and a serverless Status Tracker provisioned with Terraform.',
     ],
     tags: ['Python', 'SQL', 'AWS', 'Terraform', 'Athena', 'Parquet', 'DynamoDB', 'Docker'],
   },
