@@ -37,8 +37,8 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 border-t border-zinc-900">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <section id="contact" className="py-24 px-6 sm:px-10 border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         {/* Left info */}
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
@@ -102,7 +102,7 @@ const Contact = () => {
         {/* Right form */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 p-7 sm:p-9 rounded-2xl border border-zinc-800/80 bg-[#111113] space-y-5"
+          className="lg:col-span-7 p-7 sm:p-9 rounded-2xl glass-card space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>

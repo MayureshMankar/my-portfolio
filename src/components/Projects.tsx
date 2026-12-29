@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import projectData from '../projectData';
 
 const FEATURED_COUNT = 3;
@@ -11,202 +11,191 @@ const Projects: React.FC = () => {
   const archive = projectData.slice(FEATURED_COUNT);
 
   return (
-    <section id="projects" className="py-24 px-6 border-t border-zinc-900">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">
-              Selected Work
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
-              Flagship Projects
-            </h2>
-          </div>
-          <p className="text-sm text-zinc-400 max-w-md">
-            Full-stack products, AI developer tooling, and real client sites shipped end-to-end.
-          </p>
-        </div>
+    <section id="projects" className="relative pt-10 pb-24 px-6 sm:px-10 border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-6">
+          Featured Work
+        </p>
 
-        {/* Featured 3 — Large Editorial Showcase Cards */}
-        <div className="space-y-12">
-          {featured.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="group grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-zinc-800/80 bg-[#111113] overflow-hidden hover:border-zinc-700 transition-colors"
-            >
-              {/* Preview Image */}
-              <Link
-                to={`/projects/${project.id}`}
-                className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-zinc-950 overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-800/80"
+        {/* 3-Column Horizontal Dark-Glass Cards (matching reference mockup) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {featured.map((project, idx) => {
+            const cleanTitle = project.title.replace(/\s*\(Live\)\s*/i, '');
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group glass-card rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 overflow-hidden"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-              </Link>
+                <div className="grid grid-cols-12 gap-4 items-stretch mb-5">
+                  {/* Left Text */}
+                  <div className="col-span-7 flex flex-col min-w-0">
+                    <Link to={`/projects/${project.id}`}>
+                      <h3 className="font-display text-[17px] font-semibold tracking-tight text-white group-hover:text-sky-100 transition-colors mb-2 leading-snug">
+                        <span className="font-mono text-zinc-500 font-normal mr-1.5">
+                          0{idx + 1} /
+                        </span>
+                        {cleanTitle}
+                      </h3>
+                    </Link>
 
-              {/* Details */}
-              <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <span className="font-mono text-xs text-zinc-500">
-                      0{idx + 1} / {project.timeline}
-                    </span>
-                    {project.demo && (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        Live
-                      </span>
-                    )}
+                    <p className="text-[12.5px] leading-relaxed text-zinc-400 line-clamp-3 mb-4">
+                      {project.shortDescription}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mt-auto">
+                      {project.tech.slice(0, 4).map((t) => (
+                        <span
+                          key={t}
+                          className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-zinc-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <Link to={`/projects/${project.id}`}>
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-zinc-100 group-hover:text-white transition-colors mb-3">
-                      {project.title.replace(/\s*\(Live\)\s*/i, '')}
-                    </h3>
-                  </Link>
-
-                  <p className="text-sm leading-relaxed text-zinc-400 mb-6">
-                    {project.shortDescription}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-8">
-                    {project.tech.slice(0, 6).map((item) => (
-                      <span
-                        key={item}
-                        className="font-mono text-[11px] px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                    {project.tech.length > 6 && (
-                      <span className="font-mono text-[11px] px-2 py-1 text-zinc-500">
-                        +{project.tech.length - 6}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-zinc-800/80">
+                  {/* Right Mini Screenshot Preview */}
                   <Link
                     to={`/projects/${project.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 bg-zinc-100 hover:bg-white rounded-lg px-4 py-2 transition-colors"
+                    className="col-span-5 relative rounded-xl overflow-hidden border border-white/[0.08] bg-zinc-950 min-h-[120px]"
                   >
-                    Case Study
-                    <FiArrowUpRight className="w-4 h-4" />
+                    <img
+                      src={project.image}
+                      alt={cleanTitle}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                   </Link>
-                  {project.demo && (
+                </div>
+
+                {/* Bottom Action Links */}
+                <div className="flex items-center gap-4 pt-3.5 border-t border-white/[0.07] text-[12.5px]">
+                  {project.demo ? (
                     <a
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-600 rounded-lg px-3.5 py-2 transition-colors"
+                      className="inline-flex items-center gap-1.5 font-medium text-white hover:text-sky-200 transition-colors"
                     >
-                      Live Site
-                      <FiArrowUpRight className="w-3.5 h-3.5" />
+                      View Live Demo
+                      <FiArrowRight className="w-3.5 h-3.5" />
                     </a>
+                  ) : (
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-white hover:text-sky-200 transition-colors"
+                    >
+                      View Project
+                      <FiArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   )}
-                  {project.github && (
+
+                  {project.github ? (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub`}
-                      className="inline-flex items-center justify-center p-2 text-zinc-400 hover:text-white border border-zinc-800 hover:border-zinc-600 rounded-lg transition-colors ml-auto"
+                      className="text-zinc-400 hover:text-white transition-colors"
                     >
-                      <FiGithub className="w-4 h-4" />
+                      Source Code
                     </a>
-                  )}
+                  ) : null}
+
+                  <Link
+                    to={`/projects/${project.id}`}
+                    className="ml-auto text-zinc-500 hover:text-zinc-200 transition-colors"
+                  >
+                    Details
+                  </Link>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
 
         {/* Client & Additional Work — Clean Hairline Index */}
         <div className="mt-24">
-          <div className="flex items-end justify-between mb-8">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-zinc-100">
+          <div className="flex items-end justify-between mb-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
               Client & Additional Work
-            </h3>
-            <span className="font-mono text-xs text-zinc-500">
+            </p>
+            <span className="font-mono text-xs text-zinc-600">
               {archive.length} projects
             </span>
           </div>
 
-          <div className="border-t border-zinc-800/80 divide-y divide-zinc-800/80">
-            {archive.map((project, idx) => (
-              <div
-                key={project.id}
-                className="group py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:items-center hover:bg-zinc-900/30 -mx-4 px-4 rounded-lg transition-colors"
-              >
-                <div className="md:col-span-5 flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-zinc-600 shrink-0">
-                    0{FEATURED_COUNT + idx + 1}
-                  </span>
-                  <Link
-                    to={`/projects/${project.id}`}
-                    className="font-display text-lg font-medium text-zinc-100 group-hover:text-white transition-colors"
-                  >
-                    {project.title.replace(/\s*\(Live\)\s*/i, '')}
-                  </Link>
-                  {project.client !== 'Personal Project' && project.client !== 'Personal/Experimental' && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-800 text-zinc-400 shrink-0">
-                      Client
+          <div className="border-t border-white/[0.07] divide-y divide-white/[0.07]">
+            {archive.map((project, idx) => {
+              const cleanTitle = project.title.replace(/\s*\(Live\)\s*/i, '');
+              return (
+                <div
+                  key={project.id}
+                  className="group py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:items-center hover:bg-white/[0.02] -mx-4 px-4 rounded-xl transition-colors"
+                >
+                  <div className="md:col-span-5 flex items-baseline gap-4">
+                    <span className="font-mono text-xs text-zinc-600 shrink-0">
+                      0{FEATURED_COUNT + idx + 1}
                     </span>
-                  )}
-                </div>
-
-                <div className="md:col-span-4 flex flex-wrap gap-1.5">
-                  {project.tech.slice(0, 4).map((t) => (
-                    <span key={t} className="font-mono text-[11px] text-zinc-500">
-                      {t}
-                      {t !== project.tech.slice(0, 4).at(-1) ? ' ·' : ''}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="md:col-span-3 flex items-center md:justify-end gap-4 text-sm">
-                  <Link
-                    to={`/projects/${project.id}`}
-                    className="text-zinc-400 hover:text-zinc-100 transition-colors"
-                  >
-                    Details
-                  </Link>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-200 hover:text-white transition-colors"
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="font-display text-[17px] font-medium text-zinc-100 group-hover:text-sky-100 transition-colors"
                     >
-                      Live
-                      <FiArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub`}
-                      className="text-zinc-400 hover:text-white transition-colors"
+                      {cleanTitle}
+                    </Link>
+                    {project.client !== 'Personal Project' && project.client !== 'Personal/Experimental' && (
+                      <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-sky-200/20 text-sky-200/80 bg-sky-300/[0.05] shrink-0">
+                        Client
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="md:col-span-4 flex flex-wrap gap-1.5">
+                    {project.tech.slice(0, 4).map((t, i) => (
+                      <span key={t} className="font-mono text-[11px] text-zinc-500">
+                        {t}
+                        {i < Math.min(project.tech.length, 4) - 1 ? ' ·' : ''}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="md:col-span-3 flex items-center md:justify-end gap-4 text-sm">
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="text-zinc-400 hover:text-zinc-100 transition-colors"
                     >
-                      <FiGithub className="w-4 h-4" />
-                    </a>
-                  )}
+                      Details
+                    </Link>
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-zinc-200 hover:text-sky-200 transition-colors"
+                      >
+                        Live
+                        <FiArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${cleanTitle} GitHub`}
+                        className="text-zinc-400 hover:text-white transition-colors"
+                      >
+                        <FiGithub className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

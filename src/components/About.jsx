@@ -34,8 +34,8 @@ const TIMELINE = [
 
 const About = () => {
   return (
-    <section id="about" className="py-24 px-6 border-t border-zinc-900">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <section id="about" className="py-24 px-6 sm:px-10 border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         {/* Left Bio */}
         <div className="lg:col-span-5">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">
@@ -65,11 +65,11 @@ const About = () => {
         </div>
 
         {/* Right Timeline */}
-        <div className="lg:col-span-7">
+        <div id="experience" className="lg:col-span-7 scroll-mt-24">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-6">
             Experience & Education
           </p>
-          <div className="border-t border-zinc-800/80 divide-y divide-zinc-800/80">
+          <div className="border-t border-white/[0.08] divide-y divide-white/[0.08]">
             {TIMELINE.map((item) => (
               <div
                 key={`${item.period}-${item.org}`}

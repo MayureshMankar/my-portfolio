@@ -14,7 +14,7 @@ const ProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090b] text-zinc-100 px-6">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#030508] text-zinc-100 px-6">
         <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">404</p>
         <h1 className="font-display text-3xl font-semibold mb-6">Project not found</h1>
         <Link
@@ -31,7 +31,7 @@ const ProjectDetail: React.FC = () => {
   const cleanTitle = project.title.replace(/\s*\(Live\)\s*/i, '');
 
   return (
-    <article className="min-h-screen bg-[#09090b] text-zinc-100 pt-28 pb-24 px-6">
+    <article className="min-h-screen bg-[#030508] text-zinc-100 pt-28 pb-24 px-6">
       <div className="max-w-4xl mx-auto">
         <Link
           to="/#projects"

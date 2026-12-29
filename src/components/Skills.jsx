@@ -29,8 +29,8 @@ const STACK_GROUPS = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-24 px-6 border-t border-zinc-900">
-      <div className="max-w-6xl mx-auto">
+    <section id="skills" className="py-24 px-6 sm:px-10 border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">
@@ -45,14 +45,14 @@ const Skills = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 border border-zinc-800/80 rounded-2xl overflow-hidden bg-zinc-900/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 glass-card rounded-2xl overflow-hidden">
           {STACK_GROUPS.map((group, idx) => (
             <div
               key={group.title}
-              className={`p-8 bg-[#0c0c0e] ${
-                idx % 2 === 0 ? 'md:border-r md:border-zinc-800/80' : ''
-              } ${idx < 2 ? 'border-b border-zinc-800/80' : ''} ${
-                idx === 2 ? 'border-b md:border-b-0 border-zinc-800/80' : ''
+              className={`p-8 bg-transparent ${
+                idx % 2 === 0 ? 'md:border-r md:border-white/[0.07]' : ''
+              } ${idx < 2 ? 'border-b border-white/[0.07]' : ''} ${
+                idx === 2 ? 'border-b md:border-b-0 border-white/[0.07]' : ''
               }`}
             >
               <div className="flex items-center justify-between mb-4">
