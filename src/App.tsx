@@ -13,10 +13,10 @@ import Contact from './components/Contact';
 const ProjectDetail = lazy(() => import('./components/projects/ProjectDetail'));
 
 const HERO_METRICS = [
-  { value: '5', label: 'Live apps in production' },
-  { value: '~2.0s', label: 'Avg AI router latency' },
-  { value: '15', label: 'Failover models online' },
-  { value: '2026', label: 'B.Sc. CS · Mumbai Univ.' },
+  { value: 'BNF', label: 'Junior Data Analyst' },
+  { value: '~3 GB', label: 'File pipelines on AWS' },
+  { value: '35→9', label: 'SQL columns optimized' },
+  { value: 'MCA', label: 'AI & ML · DY Patil' },
 ];
 
 const HomePage: React.FC = () => (
@@ -45,7 +45,7 @@ const HomePage: React.FC = () => (
       >
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-md text-xs font-mono text-zinc-300 mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Available for Software Engineering roles · Mumbai</span>
+          <span>Junior Data Analyst @ BNF · MCA (AI &amp; ML) @ DY Patil</span>
         </div>
 
         <h1 className="font-display text-5xl sm:text-7xl lg:text-[82px] font-bold tracking-[-0.04em] leading-[1.02] mb-7 bg-gradient-to-b from-white via-zinc-100 to-sky-200/75 bg-clip-text text-transparent">
@@ -55,8 +55,8 @@ const HomePage: React.FC = () => (
         </h1>
 
         <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl mx-auto mb-10">
-          I&apos;m Mayuresh Mankar — a full-stack developer building resilient AI tooling, SaaS
-          platforms, and fast web products with FastAPI, Next.js, and Postgres.
+          I&apos;m Mayuresh Mankar — automating financial data pipelines on AWS &amp; Terraform, and
+          building resilient full-stack and AI products from Mumbai.
         </p>
 
         {/* Pill CTA Row */}
@@ -92,7 +92,7 @@ const HomePage: React.FC = () => (
           </a>
           <span className="text-zinc-800">·</span>
           <a
-            href="https://linkedin.com/in/mankarmayuresh"
+            href="https://www.linkedin.com/in/mayuresh-mankar/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -190,7 +190,7 @@ const App: React.FC = () => {
                 GitHub
               </a>
               <a
-                href="https://linkedin.com/in/mankarmayuresh"
+                href="https://www.linkedin.com/in/mayuresh-mankar/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-zinc-200 transition-colors"

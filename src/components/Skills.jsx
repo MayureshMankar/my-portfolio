@@ -3,27 +3,27 @@ import React from 'react';
 const STACK_GROUPS = [
   {
     index: '01',
-    title: 'Frontend',
-    description: 'Accessible, fast interfaces with strong component architecture.',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'Framer Motion'],
+    title: 'Data & Cloud Engineering',
+    description: 'Serverless infrastructure, multi-GB pipelines, and automated financial reporting.',
+    items: ['AWS S3', 'Lambda', 'API Gateway', 'Athena', 'DynamoDB', 'Cognito & IAM', 'Terraform', 'Apache Parquet'],
   },
   {
     index: '02',
-    title: 'Backend & APIs',
-    description: 'Async REST services, WebSockets, auth, and payment integrations.',
-    items: ['Python', 'FastAPI', 'Flask', 'Node.js', 'Express', 'JWT Auth', 'WebSockets', 'Stripe & Razorpay'],
+    title: 'Backend, SQL & Automation',
+    description: 'Query optimization, async APIs, data ingestion, and resilient workflows.',
+    items: ['Python', 'Pandas', 'SQL', 'FastAPI', 'Flask', 'Node.js', 'Express', 'Selenium', 'Docker'],
   },
   {
     index: '03',
-    title: 'Data & Infrastructure',
-    description: 'Relational & document stores, migrations, containers, and cloud hosting.',
-    items: ['PostgreSQL (Neon)', 'MySQL', 'MongoDB', 'SQLAlchemy', 'Alembic', 'Docker', 'Vercel', 'Render'],
+    title: 'Frontend & Product UI',
+    description: 'Fast, responsive web applications with clean component architecture.',
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'Framer Motion'],
   },
   {
     index: '04',
-    title: 'AI & Developer Tooling',
-    description: 'Multi-provider LLM routing, automation, and editor extensions.',
-    items: ['Gemini API', 'OpenRouter', 'OpenAI API', 'LLM Failover Routing', 'Selenium', 'Electron', 'VS Code API', 'Git'],
+    title: 'Databases & AI Systems',
+    description: 'Relational & document modeling, migrations, and multi-provider LLM routing.',
+    items: ['PostgreSQL (Neon)', 'MySQL', 'MongoDB', 'SQLAlchemy', 'Alembic', 'Gemini API', 'OpenRouter', 'OpenAI API'],
   },
 ];
 
@@ -33,15 +33,15 @@ const Skills = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-3">
               Capabilities
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
               Technical Stack
             </h2>
           </div>
           <p className="text-sm text-zinc-400 max-w-md">
-            Tools I actively use across shipped projects — no filler buzzwords.
+            Tools I actively use across production data engineering, client delivery, and AI products.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ const Skills = () => {
               }`}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display text-lg font-semibold text-zinc-100">{group.title}</h3>
+                <h3 className="font-display text-lg font-semibold text-white">{group.title}</h3>
                 <span className="font-mono text-xs text-zinc-600">{group.index}</span>
               </div>
               <p className="text-sm text-zinc-500 mb-6">{group.description}</p>
@@ -64,7 +64,7 @@ const Skills = () => {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="font-mono text-xs px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950 text-zinc-300"
+                    className="font-mono text-xs px-2.5 py-1 rounded-md border border-white/[0.08] bg-white/[0.03] text-zinc-300"
                   >
                     {item}
                   </span>

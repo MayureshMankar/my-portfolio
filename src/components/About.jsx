@@ -1,34 +1,56 @@
 import React from 'react';
 import { FiDownload } from 'react-icons/fi';
 
-const TIMELINE = [
+const EXPERIENCE = [
   {
-    period: '2025 – 2026',
-    role: 'Independent Full-Stack & AI Engineer',
-    org: 'Personal Products',
-    summary:
-      'Built AI Coding Assistant (tiered multi-provider LLM router across Gemini and OpenRouter on FastAPI, Neon Postgres, Vercel & Render), AI Lead Finder (Flask + Next.js 15 + Stripe), and NotesHub (Next.js 15 + MongoDB).',
+    period: 'May 2026 – Present',
+    role: 'Junior Data Analyst',
+    org: 'Business NextGen Finance Private Limited (BNF)',
+    meta: 'Apprenticeship · Mumbai · On-site',
+    current: true,
+    highlights: [
+      'Automated recurring financial MIS & operational reporting pipelines (Python, Pandas, SQL, Excel) covering disbursement metrics, TAT, approval rates, and portfolio bucketing.',
+      'Engineered a serverless internal Status Tracker on AWS (S3, Lambda, API Gateway, Cognito, IAM) provisioned with Terraform (IaC) using an append-only audit ledger.',
+      'Processed multi-GB (~3 GB/file) raw text files via AWS S3, Athena external tables, and Apache Parquet conversion, alongside Amazon DynamoDB extraction.',
+      'Built containerized Python ingestion workflows (Docker + headless Selenium) with query optimization (35+ column joins to lean 9-column extracts), deduplication, and delta-sync.',
+      'Implemented BOM/Latin-1 encoding fallbacks and NaN serialization safeguards for reliable downstream reporting.',
+    ],
+    tags: ['Python', 'SQL', 'AWS', 'Terraform', 'Athena', 'Parquet', 'DynamoDB', 'Docker'],
   },
   {
     period: '2024',
     role: 'Freelance Full-Stack Developer',
     org: 'Softberry Cosmetics',
-    summary:
-      'Delivered a production MERN storefront with Razorpay checkout, promotional codes, and a real-time WebSocket admin dashboard for order and inventory management.',
+    meta: 'Client Project · Remote',
+    current: false,
+    highlights: [
+      'Delivered a production MERN storefront with Razorpay checkout, promo codes, and a real-time WebSocket admin dashboard for order and inventory tracking.',
+    ],
+    tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Razorpay', 'WebSockets'],
   },
   {
     period: '2024',
     role: 'Freelance Full-Stack Developer',
     org: 'Shreedevi Engineers',
-    summary:
-      'Designed and launched the live business website for a surface grinding manufacturer, replacing a static site with dynamic product listings, forms, and document management.',
+    meta: 'Client Project · Remote',
+    current: false,
+    highlights: [
+      'Built and launched the live business website for a surface grinding manufacturer, replacing a static site with dynamic product listings, forms, and certificate management.',
+    ],
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
+  },
+];
+
+const EDUCATION = [
+  {
+    period: 'Present',
+    degree: 'MCA (AI & ML)',
+    school: 'DY Patil',
   },
   {
     period: '2023 – 2026',
-    role: 'B.Sc. in Computer Science',
-    org: 'University of Mumbai',
-    summary:
-      'Core coursework in Data Structures, Algorithms, Database Systems, and Computer Networks alongside hands-on full-stack software delivery.',
+    degree: 'B.Sc. in Computer Science',
+    school: 'University of Mumbai',
   },
 ];
 
@@ -36,52 +58,105 @@ const About = () => {
   return (
     <section id="about" className="py-24 px-6 sm:px-10 border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        {/* Left Bio */}
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3">
-            About
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100 mb-6">
-            Engineering products that ship and stay running.
-          </h2>
-          <p className="text-sm sm:text-[15px] leading-7 text-zinc-400 mb-4">
-            I&apos;m Mayuresh Mankar, a Computer Science student and full-stack developer based in
-            Mumbai. I focus on turning ambiguous ideas into reliable web software — from API design
-            and relational modeling to calm, fast user interfaces.
-          </p>
-          <p className="text-sm sm:text-[15px] leading-7 text-zinc-400 mb-8">
-            I care about fundamentals that survive real usage: clean architecture, resilient failover,
-            sensible data modeling, and zero unnecessary complexity.
-          </p>
+        {/* Left Bio + Education */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-12">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-3">
+              About
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6 leading-[1.12]">
+              Data pipelines, cloud infra, and products that stay running.
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-7 text-zinc-400 mb-4">
+              I&apos;m Mayuresh Mankar — a Junior Data Analyst at Business NextGen Finance (BNF)
+              and MCA (AI &amp; ML) student at DY Patil, based in Mumbai.
+            </p>
+            <p className="text-sm sm:text-[15px] leading-7 text-zinc-400 mb-8">
+              Day to day I automate financial reporting, build serverless AWS platforms with
+              Terraform, and query multi-GB datasets — while shipping full-stack web apps and AI
+              tooling end-to-end.
+            </p>
 
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-100 border border-zinc-700 hover:border-zinc-500 hover:bg-zinc-900 rounded-lg px-4 py-2.5 transition-colors"
-          >
-            <FiDownload className="w-4 h-4" />
-            Download Resume (PDF)
-          </a>
+            <a
+              href="/resume.pdf"
+              download
+              className="inline-flex items-center gap-2 text-sm font-medium text-zinc-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.14] hover:border-white/25 rounded-full px-5 py-2.5 transition-all"
+            >
+              <FiDownload className="w-4 h-4" />
+              Download Resume (PDF)
+            </a>
+          </div>
+
+          {/* Education Card */}
+          <div className="pt-8 border-t border-white/[0.08]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-5">
+              Education
+            </p>
+            <div className="space-y-5">
+              {EDUCATION.map((edu) => (
+                <div key={edu.degree} className="flex items-baseline justify-between gap-4">
+                  <div>
+                    <h3 className="text-sm font-medium text-zinc-100">{edu.degree}</h3>
+                    <p className="text-xs text-zinc-500 mt-0.5">{edu.school}</p>
+                  </div>
+                  <span className="font-mono text-[11px] text-zinc-500 shrink-0">{edu.period}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Right Timeline */}
+        {/* Right Experience Timeline */}
         <div id="experience" className="lg:col-span-7 scroll-mt-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-6">
-            Experience & Education
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-6">
+            Experience
           </p>
-          <div className="border-t border-white/[0.08] divide-y divide-white/[0.08]">
-            {TIMELINE.map((item) => (
+
+          <div className="space-y-5">
+            {EXPERIENCE.map((item) => (
               <div
-                key={`${item.period}-${item.org}`}
-                className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6"
+                key={`${item.org}-${item.role}`}
+                className="glass-card rounded-2xl p-6 sm:p-7 transition-all duration-300"
               >
-                <div className="sm:col-span-3 font-mono text-xs text-zinc-500 pt-1">
-                  {item.period}
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display text-lg font-semibold text-white">
+                        {item.role}
+                      </h3>
+                      {item.current && (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Present
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-zinc-300 mt-1">{item.org}</p>
+                    <p className="text-xs text-zinc-500 mt-0.5">{item.meta}</p>
+                  </div>
+                  <span className="font-mono text-[11px] text-zinc-500 shrink-0 pt-0.5">
+                    {item.period}
+                  </span>
                 </div>
-                <div className="sm:col-span-9">
-                  <h3 className="text-base font-medium text-zinc-100">{item.role}</h3>
-                  <p className="text-sm text-zinc-500 mb-2">{item.org}</p>
-                  <p className="text-sm leading-relaxed text-zinc-400">{item.summary}</p>
+
+                <ul className="space-y-2.5 mb-5">
+                  {item.highlights.map((point, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-zinc-400">
+                      <span className="w-1 h-1 rounded-full bg-sky-300/70 shrink-0 mt-2" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.06]">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[10.5px] px-2.5 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] text-zinc-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}

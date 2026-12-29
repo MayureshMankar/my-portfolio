@@ -87,7 +87,7 @@ const Contact = () => {
               <FiArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
             </a>
             <a
-              href="https://linkedin.com/in/mankarmayuresh"
+              href="https://www.linkedin.com/in/mayuresh-mankar/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-600 rounded-lg px-4 py-2 transition-colors"

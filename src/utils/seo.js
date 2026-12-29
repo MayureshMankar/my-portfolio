@@ -4,26 +4,28 @@ export const generateStructuredData = () => {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Mayuresh Mankar",
-    "jobTitle": "Full Stack Developer",
-    "description": "Product-focused engineer passionate about transforming ideas into scalable digital products",
+    "jobTitle": "Junior Data Analyst & Full Stack Developer",
+    "description": "Junior Data Analyst at BNF and MCA (AI & ML) student building AWS data pipelines, Terraform infrastructure, and full-stack AI products.",
     "url": "https://mayuresh-mankar.vercel.app",
     "sameAs": [
       "https://github.com/MayureshMankar",
-      "https://linkedin.com/in/mankarmayuresh"
+      "https://www.linkedin.com/in/mayuresh-mankar/"
     ],
     "worksFor": {
       "@type": "Organization",
-      "name": "Freelance/Consulting"
+      "name": "Business NextGen Finance Private Limited (BNF)"
     },
     "knowsAbout": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "MongoDB",
-      "Next.js",
       "Python",
-      "Machine Learning",
-      "SaaS Development"
+      "SQL",
+      "AWS",
+      "Terraform",
+      "Apache Parquet",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "AI Automation"
     ],
     "nationality": {
       "@type": "Country",
