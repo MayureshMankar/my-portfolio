@@ -51,14 +51,20 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   {
-    period: 'Present',
-    degree: 'MCA (AI & ML)',
-    school: 'DY Patil',
+    period: 'Jul 2026 – Jun 2028',
+    degree: 'MCA, AI & Machine Learning',
+    school: 'DY Patil University',
+    meta: 'Online MCA alongside full-time role',
+    detail: 'Focused on software engineering, database systems, cloud computing, and applied AI.',
+    tags: ['AI & ML', 'Cloud', 'DBMS'],
   },
   {
-    period: '2023 – 2026',
+    period: 'Jun 2023 – Mar 2026',
     degree: 'B.Sc. in Computer Science',
-    school: 'University of Mumbai',
+    school: 'Kirti College, University of Mumbai',
+    meta: '8.43 CGPA · Technical Lead, Final Year Project',
+    detail: 'Core coursework in DSA, DBMS, Operating Systems, Networks, and Data Warehousing.',
+    tags: ['DSA', 'DBMS', 'OS', 'Networks'],
   },
 ];
 
@@ -66,8 +72,8 @@ const About = () => {
   return (
     <section id="about" className="py-24 px-6 sm:px-10 border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        {/* Left Bio + Education */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-12">
+        {/* Left Bio + Sticky Education (no dead vertical gap) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start flex flex-col gap-10">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-3">
               About
@@ -95,19 +101,40 @@ const About = () => {
             </a>
           </div>
 
-          {/* Education Card */}
-          <div className="pt-8 border-t border-white/[0.08]">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-5">
+          {/* Education History Cards */}
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-4">
               Education
             </p>
-            <div className="space-y-5">
+            <div className="space-y-3.5">
               {EDUCATION.map((edu) => (
-                <div key={edu.degree} className="flex items-baseline justify-between gap-4">
-                  <div>
-                    <h3 className="text-sm font-medium text-zinc-100">{edu.degree}</h3>
-                    <p className="text-xs text-zinc-500 mt-0.5">{edu.school}</p>
+                <div
+                  key={edu.degree}
+                  className="glass-card rounded-2xl p-5 transition-all duration-300"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                    <h3 className="font-display text-[15px] font-semibold text-white">
+                      {edu.degree}
+                    </h3>
+                    <span className="font-mono text-[10.5px] text-zinc-500 shrink-0">
+                      {edu.period}
+                    </span>
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-500 shrink-0">{edu.period}</span>
+                  <p className="text-[13px] text-zinc-300">{edu.school}</p>
+                  <p className="font-mono text-[10.5px] text-sky-200/80 mt-1">{edu.meta}</p>
+                  <p className="text-[12.5px] leading-relaxed text-zinc-400 mt-2.5">
+                    {edu.detail}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-3.5">
+                    {edu.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] text-zinc-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
