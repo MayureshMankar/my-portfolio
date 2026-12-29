@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import projectData from '../projectData';
+import ProjectVisual from './ProjectVisual';
 
 const FEATURED_COUNT = 3;
 
@@ -58,12 +59,14 @@ const Projects: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Pure Black Blank Frame (identical shape across all cards) */}
+                  {/* Right Pure Black Interactive Micro-Visual Frame */}
                   <Link
                     to={`/projects/${project.id}`}
                     aria-label={`Open ${cleanTitle} case study`}
-                    className="col-span-5 rounded-xl border border-white/[0.08] bg-black h-[176px] transition-colors duration-300 group-hover:border-white/20"
-                  />
+                    className="col-span-5 rounded-xl border border-white/[0.08] bg-black h-[176px] overflow-hidden transition-colors duration-300 group-hover:border-sky-200/25"
+                  >
+                    <ProjectVisual projectId={project.id} />
+                  </Link>
                 </div>
 
                 {/* Bottom Action Links */}

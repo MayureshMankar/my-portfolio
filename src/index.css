@@ -54,6 +54,20 @@
   animation: heroFloat 7s ease-in-out infinite;
 }
 
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-route-dash {
+  animation: routeDash 2.2s linear infinite;
+}
+
+.animate-route-dash-slow {
+  animation: routeDash 4.2s linear infinite;
+}
+
 .glass-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
