@@ -6,7 +6,7 @@ export const generateStructuredData = () => {
     "name": "Mayuresh Mankar",
     "jobTitle": "Full Stack Developer",
     "description": "Product-focused engineer passionate about transforming ideas into scalable digital products",
-    "url": "https://your-portfolio-url.com",
+    "url": "https://mayuresh-mankar.vercel.app",
     "sameAs": [
       "https://github.com/MayureshMankar",
       "https://linkedin.com/in/mankarmayuresh"
@@ -35,7 +35,7 @@ export const generateStructuredData = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Mayuresh Mankar - Portfolio",
-    "url": "https://your-portfolio-url.com",
+    "url": "https://mayuresh-mankar.vercel.app",
     "description": "Modern portfolio showcasing full-stack development projects and expertise",
     "author": {
       "@type": "Person",

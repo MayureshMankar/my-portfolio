@@ -69,9 +69,11 @@ const ProjectDetail: React.FC = () => {
               ))}
             </div>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-lg border-2 border-white text-white hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium flex items-center gap-2">
-                <FaGithub /> GitHub
-              </a>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-lg border-2 border-white text-white hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium flex items-center gap-2">
+                  <FaGithub /> GitHub
+                </a>
+              )}
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-lg border-2 border-white text-white hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium flex items-center gap-2">
                   <FaExternalLinkAlt /> Live Demo

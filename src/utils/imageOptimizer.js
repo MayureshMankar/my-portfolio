@@ -60,7 +60,7 @@ export const optimizeImageLoading = () => {
   const heroImages = [
     '/assets/man5k.png',
     '/assets/ai-assistant.png',
-    '/assets/noteshub.png'
+    '/assets/noteshub1.png'
   ];
   
   preloadImages(heroImages);
