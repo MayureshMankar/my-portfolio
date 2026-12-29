@@ -18,7 +18,7 @@ const Projects: React.FC = () => {
         </p>
 
         {/* 3-Column Horizontal Dark-Glass Cards (matching reference mockup) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {featured.map((project, idx) => {
             const cleanTitle = project.title.replace(/\s*\(Live\)\s*/i, '');
             return (
@@ -28,13 +28,13 @@ const Projects: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group glass-card rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+                className="group glass-card rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300 overflow-hidden"
               >
-                <div className="grid grid-cols-12 gap-4 items-stretch mb-5">
+                <div className="grid grid-cols-12 gap-4 items-start mb-5 flex-1">
                   {/* Left Text */}
-                  <div className="col-span-7 flex flex-col min-w-0">
-                    <Link to={`/projects/${project.id}`}>
-                      <h3 className="font-display text-[17px] font-semibold tracking-tight text-white group-hover:text-sky-100 transition-colors mb-2 leading-snug">
+                  <div className="col-span-7 flex flex-col h-full min-w-0">
+                    <Link to={`/projects/${project.id}`} className="min-h-[48px] mb-2 block">
+                      <h3 className="font-display text-[17px] font-semibold tracking-tight text-white group-hover:text-sky-100 transition-colors leading-snug line-clamp-2">
                         <span className="font-mono text-zinc-500 font-normal mr-1.5">
                           0{idx + 1} /
                         </span>
@@ -58,20 +58,12 @@ const Projects: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Blank Visual Frame */}
+                  {/* Right Pure Black Blank Frame (identical shape across all cards) */}
                   <Link
                     to={`/projects/${project.id}`}
                     aria-label={`Open ${cleanTitle} case study`}
-                    className="col-span-5 relative rounded-xl overflow-hidden border border-white/[0.07] bg-white/[0.02] min-h-[120px] transition-colors duration-300 group-hover:border-sky-200/20 group-hover:bg-white/[0.03]"
-                  >
-                    <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background:
-                          'radial-gradient(ellipse at 50% 45%, rgba(125, 211, 252, 0.06), transparent 72%)',
-                      }}
-                    />
-                  </Link>
+                    className="col-span-5 rounded-xl border border-white/[0.08] bg-black h-[176px] transition-colors duration-300 group-hover:border-white/20"
+                  />
                 </div>
 
                 {/* Bottom Action Links */}
