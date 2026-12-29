@@ -66,7 +66,7 @@ const HomePage: React.FC = () => (
             <FiArrowDown className="w-4 h-4" />
           </a>
           <a
-            href="/resume.pdf"
+            href="/Mayuresh_Mankar_Resume_Public.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.14] font-medium text-sm px-6 py-3 backdrop-blur-md transition-all"

@@ -92,7 +92,7 @@ const About = () => {
             </p>
 
             <a
-              href="/resume.pdf"
+              href="/Mayuresh_Mankar_Resume_Public.pdf"
               download
               className="inline-flex items-center gap-2 text-sm font-medium text-zinc-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.14] hover:border-white/25 rounded-full px-5 py-2.5 transition-all"
             >
