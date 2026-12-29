@@ -1,220 +1,194 @@
 import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { motion, useInView } from 'framer-motion';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { initAnalytics, trackPageView } from './utils/analytics';
-import { ThemeProvider } from './contexts/ThemeContext';
-import { Particles } from './components/magicui/particles';
-import PortfolioNeuralNetwork from './components/PortfolioNeuralNetwork';
+import { injectStructuredData } from './utils/seo';
 import TimelineNavbar from './components/TimelineNavbar';
-
-import projectData from './projectData';
 import Projects from './components/Projects';
-import Testimonials from './components/Testimonials';
-import Blog from './components/Blog';
+import About from './components/About';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
 
-const About = lazy(() => import('./components/About'));
-const Skills = lazy(() => import('./components/Skills.jsx'));
 const ProjectDetail = lazy(() => import('./components/projects/ProjectDetail'));
-const Contact = lazy(() => import('./components/Contact'));
-const Resume = lazy(() => import('./components/Resume'));
 
-const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'resume', 'testimonials', 'blog', 'contact'];
+const HomePage: React.FC = () => (
+  <>
+    {/* Editorial Hero — Instant CSS Grid, Zero Heavy Canvas */}
+    <section
+      id="hero"
+      className="relative min-h-[88vh] flex items-center pt-28 pb-20 px-6 overflow-hidden"
+    >
+      <div className="hero-grid absolute inset-0 pointer-events-none" />
 
-const App: React.FC = () => {
-  const heroContentRef = React.useRef(null);
-  const isInView = useInView(heroContentRef, { amount: 0.5 });
+      <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Left Typography */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-8"
+        >
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 border border-zinc-800 bg-zinc-900/60 rounded-full px-3 py-1 mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>Open to Full-Stack & Software Engineering roles</span>
+          </div>
 
-  // Initialize analytics on app mount
-  useEffect(() => {
-    initAnalytics();
-    trackPageView(window.location.pathname);
-    
-    // Register service worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then((registration) => {
-            console.log('SW registered: ', registration);
-          })
-          .catch((registrationError) => {
-            console.log('SW registration failed: ', registrationError);
-          });
-      });
-    }
-  }, []);
-  return (
-    <ThemeProvider>
-      <Router>
-        <TimelineNavbar />
-        <div className="ml-0 md:ml-20">
-          <main className="bg-black min-h-screen pb-16 text-white">
-          <Routes>
-            <Route path="/" element={
-              <>
-                {/* Anchor elements for smooth scrolling */}
-                <div id="hero-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                <div id="about-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                <div id="skills-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                <div id="projects-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                <div id="resume-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                <div id="contact-anchor" className="absolute top-0" style={{ height: '1px' }}></div>
-                
-                <div className="space-y-12 md:space-y-24 mt-1">
-                  <motion.section
-                    className="relative flex flex-col md:flex-row flex-grow items-center px-4 sm:px-8 md:px-16 pt-8 md:pt-12 pb-0 max-w-none ml-0 overflow-visible mb-[20rem] md:mb-40"
-                    id="hero"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1 }}
-                  >
-                    {/* Mobile: custom layout, Desktop: flex layout */}
-                    <div className="w-full md:hidden flex flex-col items-center text-center mb-8">
-                      <span className="text-base font-semibold text-white tracking-wide mb-2">Hi, I'm</span>
-                      <h1 className="text-4xl font-black text-white leading-tight mb-2">
-                        Mayuresh Mankar
-                        <span className="block mt-3 h-1 w-24 rounded-full bg-white/60 mx-auto" />
-                      </h1>
-                      <h2 className="text-lg font-semibold text-white mb-4 tracking-tight">I build scalable digital products and SaaS platforms that power businesses and startups.</h2>
-                      <div className="flex w-full items-center justify-between mb-4 gap-4">
-                        <p className="text-xs text-white font-medium tracking-wide text-left flex-1">
-                          Computer Science Professional <span className="mx-1 text-white/40">|</span> SaaS-Focused Developer <span className="mx-1 text-white/40">|</span> Startup Technologist
-                        </p>
-                        <img
-                          src="/assets/man5k.png"
-                          alt="AI Face"
-                          className="w-24 h-24 object-contain"
-                          style={{ mixBlendMode: 'screen', filter: 'drop-shadow(0 0 2px #00aaff)' }}
-                        />
-                      </div>
-                      <p className="text-sm text-white/80 max-w-2xl mb-4 mt-2 font-normal">I specialize in React.js, Next.js, Node.js, and MongoDB—delivering fast, scalable, and maintainable solutions with clean architecture and modern design. Currently advancing my skills in Java DSA and exploring Machine Learning to create smarter, more efficient products.</p>
-                      <p className="text-sm text-white/90 max-w-2xl mb-8 font-semibold italic">I don't just build websites—<br />I build products that grow businesses.</p>
-                      <div className="flex flex-col sm:flex-row gap-4 mt-2 w-full">
-                        <a href="#projects" className="w-full sm:w-auto px-8 py-3 rounded-lg border-2 border-white text-white font-semibold hover:bg-white hover:text-black transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/60 text-center">View My Work</a>
-                        <a href="#contact" className="w-full sm:w-auto px-8 py-3 rounded-lg border-2 border-white text-white font-semibold hover:bg-white hover:text-black transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/60 text-center">Contact Me</a>
-                      </div>
-                    </div>
-                    {/* Desktop: flex layout, image right, text left */}
-                    <div className="hidden md:flex w-full">
-                      <div className="order-1 md:order-2 w-1/2 flex items-center justify-center h-64 sm:h-80 md:h-auto z-0 pointer-events-none" style={{ minHeight: '220px' }}>
-                        <div className="relative overflow-visible h-full w-full flex items-center justify-center">
-                          <motion.img
-                            src="/assets/man5k.png"
-                            alt="AI Face"
-                            className="relative m-auto max-h-[400px] lg:max-h-[500px] max-w-[90%] object-contain z-0 pointer-events-none"
-                            style={{ mixBlendMode: 'screen', filter: 'drop-shadow(0 0 2px #00aaff)' }}
-                            initial={{ opacity: 0, x: -80 }}
-                            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -80 }}
-                            transition={{ duration: 1, ease: 'easeOut' }}
-                          />
-                          <PortfolioNeuralNetwork className="absolute inset-0 w-full h-full z-10" />
-                        </div>
-                      </div>
-                      <div className="order-2 md:order-1 flex flex-col justify-center items-start text-left md:basis-[65%] w-1/2 h-full z-10">
-                        <motion.div
-                          ref={heroContentRef}
-                          initial={{ opacity: 0, y: 40 }}
-                          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-                          transition={{ duration: 1, ease: 'easeOut' }}
-                          className="flex-1 flex flex-col justify-start items-start text-left"
-                        >
-                          <span className="text-base sm:text-lg font-semibold text-white tracking-wide mb-2 text-left">
-                            Hi, I'm
-                          </span>
-                          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-2 relative text-left">
-                            Mayuresh Mankar
-                            <span className="block mt-3 h-1 w-24 rounded-full bg-white/60" />
-                          </h1>
-                          <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-white mb-4 tracking-tight text-left">
-                            I build scalable digital products and SaaS platforms that power businesses and startups.
-                          </h2>
-                          <p className="text-base sm:text-lg text-white mb-2 font-medium tracking-wide text-left">
-                            Computer Science Professional <span className="mx-2 text-white/40">|</span> SaaS-Focused Developer <span className="mx-2 text-white/40">|</span> Startup Technologist
-                          </p>
-                          <p className="text-sm sm:text-base text-white/80 max-w-2xl mb-4 mt-2 font-normal text-left">
-                            I specialize in React.js, Next.js, Node.js, and MongoDB—delivering fast, scalable, and maintainable solutions with clean architecture and modern design. Currently advancing my skills in Java DSA and exploring Machine Learning to create smarter, more efficient products.
-                          </p>
-                          <p className="text-sm sm:text-base text-white/90 max-w-2xl mb-8 font-semibold italic text-left">
-                            I don't just build websites—<br className="hidden md:inline" />I build products that grow businesses.
-                          </p>
-                          <div className="flex flex-col sm:flex-row gap-4 mt-2 text-left w-full">
-                            <a href="#projects" className="w-full sm:w-auto px-8 py-3 rounded-lg border-2 border-white text-white font-semibold hover:bg-white hover:text-black transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/60 text-center">View My Work</a>
-                            <a href="#contact" className="w-full sm:w-auto px-8 py-3 rounded-lg border-2 border-white text-white font-semibold hover:bg-white hover:text-black transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/60 text-center">Contact Me</a>
-                          </div>
-                        </motion.div>
-                      </div>
-                    </div>
-                  </motion.section>
-                  <Suspense fallback={<div>Loading...</div>}>
-                    <div id="about" className="py-12 md:py-24 mb-[18rem] md:mb-20">
-                      <About />
-                    </div>
-                    <div id="skills" className="py-12 md:py-24">
-                      <Skills />
-                    </div>
-                    <div id="projects" className="py-12 md:py-24">
-                      <Projects />
-                    </div>
-                    <div id="resume" className="py-12 md:py-24">
-                      <Resume />
-                    </div>
-                    <div id="testimonials" className="py-12 md:py-24">
-                      <Testimonials />
-                    </div>
-                    <div id="blog" className="py-12 md:py-24">
-                      <Blog />
-                    </div>
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.03em] leading-[1.04] text-zinc-100 mb-6">
+            Mayuresh Mankar
+          </h1>
 
-                    <div id="contact" className="py-12 md:py-24">
-                      <Contact />
-                    </div>
-                  </Suspense>
-                </div>
-              </>
-            } />
-            <Route path="/projects/:projectId" element={
-              <Suspense fallback={<div>Loading Project...</div>}>
-                <ProjectDetail />
-              </Suspense>
-            } />
-          </Routes>
-        </main>
-        {/* Footer - All Black, White Text */}
-        <footer className="bg-black border-t border-white mt-16 py-10 text-white">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 px-6">
-            <div className="flex flex-col items-center md:items-start">
-              <h3 className="text-2xl font-bold text-white">Mayuresh Mankar</h3>
-              <p className="text-white mt-2">Building digital experiences that matter</p>
-            </div>
-            <div className="flex flex-col md:flex-row gap-8 items-center">
-              <div>
-                <h4 className="font-semibold text-white mb-2">Navigation</h4>
-                <ul className="flex flex-col md:flex-row gap-4">
-                  <li><a href="#hero" className="hover:underline transition">Home</a></li>
-                  <li><a href="#about" className="hover:underline transition">About</a></li>
-                  <li><a href="#skills" className="hover:underline transition">Skills</a></li>
-                  <li><a href="#projects" className="hover:underline transition">Projects</a></li>
-                  <li><a href="#resume" className="hover:underline transition">Resume</a></li>
-                  <li><a href="#contact" className="hover:underline transition">Contact</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-white mb-2">Connect</h4>
-                <div className="flex gap-4">
-                  <a href="https://github.com/MayureshMankar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <img src="/assets/icons8-github-logo-94.png" alt="GitHub" className="w-8 h-8 hover:scale-110 transition grayscale" />
-                  </a>
-                </div>
-              </div>
+          <p className="text-lg sm:text-xl leading-relaxed text-zinc-400 max-w-2xl mb-10">
+            Full-stack engineer building AI developer tools, SaaS platforms, and fast web products
+            — from resilient FastAPI & Next.js backends to crisp, minimal interfaces.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 mb-10">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 text-sm font-medium text-zinc-950 bg-zinc-100 hover:bg-white rounded-lg px-5 py-3 transition-colors"
+            >
+              View Selected Work
+              <FiArrowDownRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 border border-zinc-700 hover:border-zinc-500 hover:bg-zinc-900 rounded-lg px-5 py-3 transition-colors"
+            >
+              Get in Touch
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-zinc-100 px-3 py-3 transition-colors"
+            >
+              Resume
+              <FiArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="flex items-center gap-5 text-zinc-500">
+            <a
+              href="https://github.com/MayureshMankar"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="hover:text-zinc-100 transition-colors"
+            >
+              <FiGithub className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com/in/mankarmayuresh"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="hover:text-zinc-100 transition-colors"
+            >
+              <FiLinkedin className="w-5 h-5" />
+            </a>
+            <a
+              href="mailto:mankar2045@gmail.com"
+              aria-label="Email"
+              className="hover:text-zinc-100 transition-colors"
+            >
+              <FiMail className="w-5 h-5" />
+            </a>
+            <span className="h-4 w-px bg-zinc-800" />
+            <span className="font-mono text-xs text-zinc-500">Mumbai, India</span>
+          </div>
+        </motion.div>
+
+        {/* Right Portrait Frame */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden lg:block lg:col-span-4"
+        >
+          <div className="relative rounded-2xl border border-zinc-800/80 bg-[#111113] overflow-hidden aspect-[4/5]">
+            <img
+              src="/assets/man5k.png"
+              alt="Mayuresh Mankar"
+              className="w-full h-full object-cover object-top grayscale contrast-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <span>B.Sc. CS · 2026</span>
+              <span>Mumbai</span>
             </div>
           </div>
-          <div className="text-center text-white mt-8 text-sm">
-            <p>Built with <span className="text-white">❤</span> using React & Vite</p>
-            <p>&copy; {new Date().getFullYear()} Mayuresh Mankar. All rights reserved.</p>
+        </motion.div>
+      </div>
+    </section>
+
+    <Projects />
+    <About />
+    <Skills />
+    <Contact />
+  </>
+);
+
+const App: React.FC = () => {
+  useEffect(() => {
+    initAnalytics();
+    injectStructuredData();
+    trackPageView(window.location.pathname);
+  }, []);
+
+  return (
+    <Router>
+      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col">
+        <TimelineNavbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/projects/:projectId"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-sm text-zinc-500">
+                      Loading...
+                    </div>
+                  }
+                >
+                  <ProjectDetail />
+                </Suspense>
+              }
+            />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </main>
+
+        <footer className="border-t border-zinc-900 py-8 px-6">
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p className="font-mono">© {new Date().getFullYear()} Mayuresh Mankar</p>
+            <div className="flex items-center gap-6">
+              <a
+                href="https://github.com/MayureshMankar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-zinc-200 transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/mankarmayuresh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-zinc-200 transition-colors"
+              >
+                LinkedIn
+              </a>
+              <a href="mailto:mankar2045@gmail.com" className="hover:text-zinc-200 transition-colors">
+                Email
+              </a>
+            </div>
           </div>
         </footer>
       </div>
     </Router>
-    </ThemeProvider>
   );
 };
 

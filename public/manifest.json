@@ -1,22 +1,16 @@
 {
-  "short_name": "Mayuresh Portfolio",
-  "name": "Mayuresh Mankar - Full Stack Developer Portfolio",
-  "description": "Modern portfolio showcasing full-stack development projects and expertise",
+  "short_name": "Mayuresh",
+  "name": "Mayuresh Mankar — Full Stack Developer",
+  "description": "Portfolio of Mayuresh Mankar, Full Stack Developer building AI developer tools, SaaS platforms, and web apps.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#ffffff",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
-      "src": "/assets/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
-  ],
-  "orientation": "portrait"
+  ]
 }
