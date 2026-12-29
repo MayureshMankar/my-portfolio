@@ -5,7 +5,7 @@ import { FiMenu, FiX } from 'react-icons/fi';
 const NAV_LINKS = [
   { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Stack', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
