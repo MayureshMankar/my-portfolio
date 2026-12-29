@@ -5,6 +5,7 @@ import { FiArrowDown } from 'react-icons/fi';
 import { initAnalytics, trackPageView } from './utils/analytics';
 import { injectStructuredData } from './utils/seo';
 import TimelineNavbar from './components/TimelineNavbar';
+import HeroInteractive from './components/HeroInteractive';
 import Projects from './components/Projects';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -36,9 +37,9 @@ const HomePage: React.FC = () => (
             </div>
 
             <h1 className="font-display text-5xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.035em] leading-[1.04] text-white mb-6">
-              Building Intelligent
+              Shipping Reliable
               <br />
-              Software.
+              Software &amp; AI.
             </h1>
 
             <p className="text-[15px] sm:text-base leading-relaxed text-zinc-400 max-w-lg mb-8">
@@ -93,25 +94,14 @@ const HomePage: React.FC = () => (
             </div>
           </motion.div>
 
-          {/* Right Luminous Glass Cube Hero Visual */}
+          {/* Right Interactive Glass Console */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex items-center justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[440px] lg:max-w-[500px] aspect-square flex items-center justify-center">
-              <img
-                src="/assets/hero-core.jpg"
-                alt="Glowing translucent crystalline glass cube inside luminous orbital rings"
-                className="w-full h-full object-contain animate-hero-float select-none pointer-events-none"
-                style={{
-                  mixBlendMode: 'screen',
-                  maskImage: 'radial-gradient(circle at center, #000 58%, transparent 96%)',
-                  WebkitMaskImage: 'radial-gradient(circle at center, #000 58%, transparent 96%)',
-                }}
-              />
-            </div>
+            <HeroInteractive />
           </motion.div>
         </div>
 
