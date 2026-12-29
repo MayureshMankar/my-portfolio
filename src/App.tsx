@@ -48,15 +48,17 @@ const HomePage: React.FC = () => (
           <span>Founder @ NEXTEREX · Junior Data Analyst @ BNF</span>
         </div>
 
-        <h1 className="font-display text-5xl sm:text-7xl lg:text-[82px] font-bold tracking-[-0.04em] leading-[1.02] mb-7 bg-gradient-to-b from-white via-zinc-100 to-sky-200/75 bg-clip-text text-transparent">
-          Data, Cloud &amp;
-          <br />
-          AI That Ships.
+        <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] font-bold tracking-[-0.04em] leading-[1.02] mb-4 bg-gradient-to-b from-white via-zinc-100 to-sky-200/80 bg-clip-text text-transparent">
+          Mayuresh Mankar
         </h1>
 
-        <p className="text-base sm:text-lg leading-relaxed text-zinc-400 max-w-xl mx-auto mb-10">
-          I&apos;m Mayuresh Mankar, based in Mumbai — building AWS data pipelines,
-          full-stack products, and autonomous AI software.
+        <p className="font-display text-xl sm:text-2xl font-medium tracking-tight text-zinc-200 mb-5">
+          Data, Cloud &amp; AI Engineer
+        </p>
+
+        <p className="text-base sm:text-[17px] leading-relaxed text-zinc-400 max-w-2xl mx-auto mb-10">
+          Based in Mumbai — automating AWS data pipelines at BNF, building NEXTEREX (a live B2B AI
+          SaaS), and pursuing my MCA in AI &amp; ML at DY Patil.
         </p>
 
         {/* Pill CTA Row */}
