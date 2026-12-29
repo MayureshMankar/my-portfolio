@@ -58,18 +58,19 @@ const Projects: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Mini Screenshot Preview */}
+                  {/* Right Blank Visual Frame */}
                   <Link
                     to={`/projects/${project.id}`}
-                    className="col-span-5 relative rounded-xl overflow-hidden border border-white/[0.08] bg-zinc-950 min-h-[120px]"
+                    aria-label={`Open ${cleanTitle} case study`}
+                    className="col-span-5 relative rounded-xl overflow-hidden border border-white/[0.07] bg-white/[0.02] min-h-[120px] transition-colors duration-300 group-hover:border-sky-200/20 group-hover:bg-white/[0.03]"
                   >
-                    <img
-                      src={project.image}
-                      alt={cleanTitle}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          'radial-gradient(ellipse at 50% 45%, rgba(125, 211, 252, 0.06), transparent 72%)',
+                      }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                   </Link>
                 </div>
 
