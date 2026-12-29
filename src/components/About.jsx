@@ -26,9 +26,9 @@ const EXPERIENCE = [
   },
   {
     period: '2024',
-    role: 'Freelance Full-Stack Developer',
+    role: 'Full-Stack Developer Intern',
     org: 'Shreedevi Engineers',
-    meta: 'Client Project · Remote',
+    meta: 'Internship',
     current: false,
     highlights: [
       'Built and launched the live business website for a surface grinding manufacturer, replacing a static site with dynamic product listings, forms, and certificate management.',
