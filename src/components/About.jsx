@@ -3,6 +3,18 @@ import { FiDownload } from 'react-icons/fi';
 
 const EXPERIENCE = [
   {
+    period: 'Apr 2026 – Present',
+    role: 'Founder & Full-Stack AI Engineer',
+    org: 'Nexterex',
+    meta: 'Startup SaaS · nexterex.com · Remote',
+    url: 'https://www.nexterex.com',
+    current: true,
+    highlights: [
+      'Launched NEXTEREX — a live multi-tenant B2B lead intelligence & autonomous outreach SaaS with DNS MX verification, website auditing, Gemini/Cloudflare AI scoring, Gmail OAuth dispatch, Supabase RLS, and Stripe billing.',
+    ],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Cloudflare', 'Gemini', 'Stripe'],
+  },
+  {
     period: 'May 2026 – Present',
     role: 'Junior Data Analyst',
     org: 'Business NextGen Finance Private Limited (BNF)',
@@ -127,7 +139,20 @@ const About = () => {
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-zinc-300 mt-1">{item.org}</p>
+                    <p className="text-sm text-zinc-300 mt-1">
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-sky-200 transition-colors"
+                        >
+                          {item.org}
+                        </a>
+                      ) : (
+                        item.org
+                      )}
+                    </p>
                     <p className="text-xs text-zinc-500 mt-0.5">{item.meta}</p>
                   </div>
                   <span className="font-mono text-[11px] text-zinc-500 shrink-0 pt-0.5">

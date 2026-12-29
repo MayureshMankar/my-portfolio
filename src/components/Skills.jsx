@@ -23,7 +23,7 @@ const STACK_GROUPS = [
     index: '04',
     title: 'Databases & AI Systems',
     description: 'Relational & document modeling, migrations, and multi-provider LLM routing.',
-    items: ['PostgreSQL (Neon)', 'MySQL', 'MongoDB', 'SQLAlchemy', 'Alembic', 'Gemini API', 'OpenRouter', 'OpenAI API'],
+    items: ['PostgreSQL (Neon)', 'Supabase', 'MySQL', 'MongoDB', 'Cloudflare Workers', 'Alembic', 'Gemini API', 'OpenRouter'],
   },
 ];
 

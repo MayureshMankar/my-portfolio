@@ -145,7 +145,7 @@ const Projects: React.FC = () => {
                     </Link>
                     {project.client !== 'Personal Project' && project.client !== 'Personal/Experimental' && (
                       <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-sky-200/20 text-sky-200/80 bg-sky-300/[0.05] shrink-0">
-                        Client
+                        {project.client.includes('Startup') ? 'SaaS' : 'Client'}
                       </span>
                     )}
                   </div>

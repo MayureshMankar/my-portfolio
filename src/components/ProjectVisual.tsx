@@ -4,6 +4,54 @@ interface ProjectVisualProps {
   projectId: string;
 }
 
+const NexterexVisual: React.FC = () => (
+  <div className="relative w-full h-full flex flex-col justify-between p-3 overflow-hidden select-none">
+    <div
+      className="absolute inset-0 pointer-events-none opacity-65 group-hover:opacity-100 transition-opacity duration-500"
+      style={{
+        background:
+          'radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.14), transparent 65%)',
+      }}
+    />
+
+    <div className="relative z-10 flex items-center justify-between font-mono text-[8.5px] text-zinc-500">
+      <span>PIPELINE</span>
+      <span className="inline-flex items-center gap-1 text-emerald-300">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        LIVE
+      </span>
+    </div>
+
+    <div className="relative z-10 space-y-1.5 my-auto">
+      {[
+        { label: 'DISCOVER', state: 'active' },
+        { label: 'MX CHECK', state: 'active' },
+        { label: 'AI PITCH', state: 'active' },
+        { label: 'DISPATCH', state: 'standby' },
+      ].map((step, idx) => (
+        <div
+          key={step.label}
+          style={{ transitionDelay: `${idx * 35}ms` }}
+          className="flex items-center justify-between rounded-md border border-white/[0.08] bg-white/[0.025] px-2 py-1 transition-transform duration-300 group-hover:translate-x-0.5"
+        >
+          <span className="font-mono text-[8px] tracking-wider text-zinc-300">{step.label}</span>
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              step.state === 'active'
+                ? 'bg-sky-300 shadow-[0_0_6px_rgba(125,211,252,0.85)]'
+                : 'bg-emerald-400/90'
+            }`}
+          />
+        </div>
+      ))}
+    </div>
+
+    <div className="relative z-10 font-mono text-[8px] text-zinc-500 text-center tracking-wider">
+      GEMINI · RLS · STRIPE
+    </div>
+  </div>
+);
+
 const LeadFinderVisual: React.FC = () => (
   <div className="relative w-full h-full flex flex-col justify-center gap-2 p-3 overflow-hidden select-none">
     {/* Subtle concentric radar sweep */}
@@ -208,6 +256,7 @@ const NotesHubVisual: React.FC = () => (
 );
 
 const ProjectVisual: React.FC<ProjectVisualProps> = ({ projectId }) => {
+  if (projectId === 'nexterex') return <NexterexVisual />;
   if (projectId === 'ai-lead-finder') return <LeadFinderVisual />;
   if (projectId === 'ai-assistant') return <AIAssistantVisual />;
   if (projectId === 'noteshub') return <NotesHubVisual />;

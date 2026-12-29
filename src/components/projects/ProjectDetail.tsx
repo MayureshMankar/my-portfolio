@@ -93,13 +93,15 @@ const ProjectDetail: React.FC = () => {
         </header>
 
         {/* Primary Preview */}
-        <div className="mb-14 rounded-2xl border border-zinc-800/80 overflow-hidden bg-[#111113]">
-          <img
-            src={project.image}
-            alt={cleanTitle}
-            className="w-full h-auto max-h-[520px] object-cover object-top"
-          />
-        </div>
+        {project.image && (
+          <div className="mb-14 rounded-2xl border border-zinc-800/80 overflow-hidden bg-[#111113]">
+            <img
+              src={project.image}
+              alt={cleanTitle}
+              className="w-full h-auto max-h-[520px] object-cover object-top"
+            />
+          </div>
+        )}
 
         {/* Metadata Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-zinc-800/80 mb-14">

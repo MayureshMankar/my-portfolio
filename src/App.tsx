@@ -13,9 +13,9 @@ import Contact from './components/Contact';
 const ProjectDetail = lazy(() => import('./components/projects/ProjectDetail'));
 
 const HERO_METRICS = [
+  { value: 'NEXTEREX', label: 'Founder · Live B2B SaaS' },
   { value: 'BNF', label: 'Junior Data Analyst' },
   { value: '~3 GB', label: 'File pipelines on AWS' },
-  { value: '35→9', label: 'SQL columns optimized' },
   { value: 'MCA', label: 'AI & ML · DY Patil' },
 ];
 
